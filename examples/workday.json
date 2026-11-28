@@ -1,0 +1,12 @@
+{
+  "manuscript_id": "activity-room",
+  "segments": ["请戴好耳机", "请看操作图", "按下播放键"],
+  "breakpoint_positions": [1, 3],
+  "cues": [
+    {"occurrence": 10, "text": "停一拍"},
+    {"occurrence": 20, "text": "停一拍"}
+  ],
+  "insertion": "调低音量",
+  "misread": "调高音量",
+  "batch_id": "morning-session"
+}
