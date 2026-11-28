@@ -3,6 +3,7 @@ from http.server import ThreadingHTTPServer
 
 from handoff.history import initialize_handoffs
 from handoff.retake_review import initialize_retake_reviews
+from paired.storage import initialize_paired
 from proof.cues import initialize_cues
 from proof.history import initialize_proofs
 from recording.batches import initialize_batches
@@ -30,6 +31,7 @@ def initialize_database(database_path):
             initialize_takes,
             initialize_retake_reviews,
             initialize_handoffs,
+            initialize_paired,
         ):
             initialize(db)
 

@@ -6,6 +6,7 @@ from urllib.parse import parse_qs, urlsplit
 from handoff.history import read_handoff
 from handoff.issue import issue_handoff
 from handoff.retake_review import confirm_retake
+from paired.http_routes import dispatch_paired_read, dispatch_paired_write
 from proof.cues import register_cue
 from proof.history import read_proof
 from proof.issue import issue_proof
@@ -132,10 +133,14 @@ def dispatch_request(db, method, path, body=None):
     if target.scheme or target.netloc or target.fragment:
         raise BusinessError(400, 'invalid_target')
     if method == 'GET':
+        if target.path.startswith('/paired-handoffs'):
+            return dispatch_paired_read(db, target)
         return _dispatch_read(db, target)
     if method == 'POST':
         if target.query or not isinstance(body, dict):
             raise BusinessError(400, 'invalid_request')
+        if target.path.startswith('/paired-handoffs'):
+            return dispatch_paired_write(db, target.path, body)
         return _dispatch_write(db, target.path, body)
     raise BusinessError(405, 'method_not_allowed')
 
